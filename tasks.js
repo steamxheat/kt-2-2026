@@ -1,14 +1,5 @@
 'use strict';
 
-// ===================== ЗАДАНИЕ 1 =====================
-// СЕРВИС УВЕДОМЛЕНИЙ. buildMessage(type, data) собирает текст сообщения:
-// находит в словаре builders шаблон по типу и вызывает его с data.
-// Шаблон — функция, получающая data с полями to (кому) и text (текст)
-// и возвращающая строку с адресатом и текстом.
-// registerBuilder(type, fn) добавляет функцию в словарь под ключом type.
-// Если типа нет в словаре (проверка Object.hasOwn), buildMessage бросает Error.
-// if/switch не писать — только словарь.
-
 const builders = {
   email: (data) => `Письмо для ${data.to}: ${data.text}`,
   sms: (data) => `SMS для ${data.to}: ${data.text}`,
@@ -30,20 +21,6 @@ function buildMessage(type, data) {
   return builder(data);
 }
 
-
-// ===================== ЗАДАНИЕ 2 =====================
-// ЧАСТЬ 1. totalAmount(payments) — считает общую сумму платежей.
-//   Платёж — любой объект с методом amount(); amount() возвращает
-//   сумму этого платежа числом. Класс платежа не проверяем —
-//   важен только метод amount().
-//   Сложить суммы циклом и вернуть итог. Для пустого списка итог равен 0.
-//
-// ЧАСТЬ 2. NotificationService — отправляет уведомления через способ
-// доставки, который дают снаружи. Способ доставки (transport) — объект
-// с методом send(text): принимает текст и возвращает результат.
-// Конструктор сохраняет transport в this.transport, а notify(text)
-// возвращает результат this.transport.send(text).
-
 function totalAmount(payments) {
   let sum = 0;
   for (const payment of payments) {
@@ -61,27 +38,6 @@ class NotificationService {
     return this.transport.send(text);
   }
 }
-
-
-// ===================== ЗАДАНИЕ 3 =====================
-// ЧАСТЬ 1. ЧАТ СО СТИКЕРАМИ. Chat умеет send(): он вызывает
-//   this.createSticker() и возвращает 'Стикер: 🐱'. Какой стикер
-//   создать — решает наследник. Написать createSticker():
-//   в CatChat → return new CatSticker(), в DogChat → return new DogSticker().
-//
-// ЧАСТЬ 2. ЖУРНАЛ ЛОГОВ. Logger пишет все сообщения в один список
-// и существует в одном экземпляре. Написать методы:
-//   - getInstance() — создать new Logger() в первый раз, дальше возвращать тот же;
-//   - log(message) — дописать message в #logs;
-//   - getLogs() — вернуть копию массива #logs ([...this.#logs]).
-//
-// ЧАСТЬ 3. СВОИ ОШИБКИ. parseScore(value) проверяет оценку: число от
-// 0 до 100 → вернуть его, иначе бросить new ValidationError('score', <любой текст>).
-//   Классы: AppError extends Error (в конструкторе super(message), this.name = 'AppError');
-//   ValidationError extends AppError (то же + this.field = field, name = 'ValidationError').
-//   runSafely(fn): try → вернуть { ok: true, value: fn() }; если поймали
-//   ValidationError → вернуть { ok: false, field: e.field, message: e.message };
-//   другие ошибки не ловим (throw e). Тип проверять через instanceof.
 
 class CatSticker {
   draw() {
@@ -163,7 +119,6 @@ function runSafely(fn) {
     throw error;
   }
 }
-
 
 // ======================================================================
 // ===== Служебный блок: нормализация, проверки и итог. НЕ МЕНЯТЬ. =====
